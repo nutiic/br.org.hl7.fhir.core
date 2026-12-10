@@ -13,18 +13,18 @@ fi
 
 echo "${txoption[*]}"
 
-libs="-packages ../br.org.hl7.terminologia/docs/"
+libs=(-packages "../br.org.hl7.terminologia/output/")
 
 export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dfile.encoding=UTF-8"
 
 publisher="${input_cache_path}${publisher_jar}"
 if test -f "$publisher"; then
-	java -jar "$publisher" -ig . "${txoption[@]}" "${libs}" "$@"
+	java -jar "$publisher" -ig . "${txoption[@]}" "${libs[@]}" "$@"
 
 else
 	publisher="../${publisher_jar}"
 	if test -f "$publisher"; then
-		java -jar "$publisher" -ig . "${txoption[@]}" "${libs}" "$@"
+		java -jar "$publisher" -ig . "${txoption[@]}" "${libs[@]}" "$@"
 	else
 		publisher="${publisher_home}/${publisher_jar}"
 		if test -f "$publisher"; then

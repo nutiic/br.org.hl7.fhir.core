@@ -25,7 +25,7 @@ env:
   # ~/.fhir/packages/<nome>#<versão>, onde SUSHI e IG Publisher o encontram.
   EXTRA_PACKAGES: |
     https://nutiic.github.io/br.org.hl7.terminologia/full-ig.zip
-    https://ips-brasil.web.app/full-ig.zip
+    https://hl7.org.br/fhir/ips/full-ig.zip
   PUBLISHER_URL: https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar
   # Servidor de terminologia (vazio = padrão do IG Publisher, tx.fhir.org).
   TX_SERVER: ""
@@ -70,6 +70,8 @@ jobs:
           PKG_CACHE="$HOME/.fhir/packages"
           WORK="$(mktemp -d)"
           mkdir -p "$PKG_CACHE"
+          terminology_version=""
+          ips_package_dir=""
           i=0
           while IFS= read -r src; do
             src="$(echo "$src" | xargs)"
@@ -105,9 +107,47 @@ jobs:
             rm -rf "$dest"
             mkdir -p "$dest"
             tar -xzf "$tgz" -C "$dest"
+            if [ "$name" = "br.gov.saude.terminologia.fhir" ]; then
+              terminology_version="$version"
+            elif [ "$name" = "br.gov.saude.ips.fhir" ]; then
+              ips_package_dir="$dest/package"
+            fi
             echo "Instalado ${name}#${version} em $dest"
             echo "::endgroup::"
           done <<< "$EXTRA_PACKAGES"
+
+          if [ -n "$ips_package_dir" ]; then
+            if [ -z "$terminology_version" ]; then
+              echo "::error::Pacote IPS encontrado, mas o pacote br.gov.saude.terminologia.fhir não foi baixado"
+              exit 1
+            fi
+
+            ips_package_json="$ips_package_dir/package.json"
+            ips_ig_json="$ips_package_dir/ImplementationGuide-br.gov.saude.ips.fhir.json"
+            if [ ! -f "$ips_package_json" ] || [ ! -f "$ips_ig_json" ]; then
+              echo "::error::package.json ou ImplementationGuide-br.gov.saude.ips.fhir.json não encontrado no pacote IPS"
+              exit 1
+            fi
+            if ! jq -e '.dependencies | has("br.gov.saude.terminologia.fhir")' "$ips_package_json" >/dev/null; then
+              echo "::error::A dependência br.gov.saude.terminologia.fhir não foi encontrada no package.json do IPS"
+              exit 1
+            fi
+            if ! jq -e 'any(.dependsOn[]?; .packageId == "br.gov.saude.terminologia.fhir")' "$ips_ig_json" >/dev/null; then
+              echo "::error::A dependência br.gov.saude.terminologia.fhir não foi encontrada no ImplementationGuide do IPS"
+              exit 1
+            fi
+
+            jq --arg version "$terminology_version" \
+              '.dependencies["br.gov.saude.terminologia.fhir"] = $version' \
+              "$ips_package_json" > "$WORK/package.json"
+            mv "$WORK/package.json" "$ips_package_json"
+            jq --arg version "$terminology_version" \
+              '(.dependsOn[] | select(.packageId == "br.gov.saude.terminologia.fhir") | .version) = $version' \
+              "$ips_ig_json" > "$WORK/ImplementationGuide-br.gov.saude.ips.fhir.json"
+            mv "$WORK/ImplementationGuide-br.gov.saude.ips.fhir.json" "$ips_ig_json"
+            echo "IPS ajustado para usar br.gov.saude.terminologia.fhir#${terminology_version}"
+          fi
+
           ls -1 "$PKG_CACHE"
 
       - name: Baixar IG Publisher
