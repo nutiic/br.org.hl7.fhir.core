@@ -25,8 +25,8 @@ Description: "Um conjunto de informações relacionadas aos cuidados em sáude q
 * status ^short = "Status/Situação da Composition"
 * status ^definition = "Status/Situação da Composition: preliminar, definitivo, alterado, inserido com erro"
 * status from http://hl7.org/fhir/ValueSet/composition-status (required)
-* type ^short = "Tipo da Composition (fixo em 'Sumário Internacional do Paciente)"
-* type ^definition = "Tipo da Composition (fixo em 'Sumário Internacional do Paciente)"
+* type ^short = "Tipo do documento"
+* type ^definition = "Tipo do documento clínico. Os perfis derivados fixam o código do seu documento (por exemplo, sumário de alta ou registro de imunização)."
 * type from http://hl7.org/fhir/ValueSet/doc-typecodes (preferred)
 * type.id ^short = "ID exclusivo para referência entre elementos"
 * type.id ^definition = "ID exclusivo para referência entre elementos"
@@ -75,10 +75,10 @@ Description: "Um conjunto de informações relacionadas aos cuidados em sáude q
 * date ^short = "Data de edição da Composition"
 * date ^definition = "Data de edição da Composition"
 * author ^short = "Quem e/ou o que foi o autor desta Composition"
-* author ^definition = "Quem e/ou o que foi o autor desta Compositon"
+* author ^definition = "Quem e/ou o que foi o autor desta Composition"
 * author only Reference(br-core-practitioner or br-core-practitionerrole or Device or br-core-patient or br-core-relatedperson or br-core-organization)
-* title ^short = "Sumário Internacional do Paciente"
-* title ^definition = "Sumário Internacional do Paciente"
+* title ^short = "Título legível do documento"
+* title ^definition = "Título legível do documento. Os perfis derivados indicam o título do seu documento."
 * confidentiality ^short = "Códigos que especificam o nível de confidencialidade da Composition"
 * confidentiality ^definition = "Códigos que especificam o nível de confidencialidade da Composition"
 * confidentiality from http://terminology.hl7.org/ValueSet/v3-ConfidentialityClassification (required)
@@ -145,7 +145,7 @@ Description: "Um conjunto de informações relacionadas aos cuidados em sáude q
 * section.title ^definition = "Título da seção"
 * section.code ^short = "Um código que identifica o tipo de conteúdo contido dentro da seção. Isso deve ser consistente com o título da seção"
 * section.code ^definition = "Um código que identifica o tipo de conteúdo contido dentro da seção. Isso deve ser consistente com o título da seção"
-* section.code from http://hl7.org/fhir/ValueSet/doc-section-codes (required)
+* section.code from http://hl7.org/fhir/ValueSet/doc-section-codes (example)
 * section.author ^short = "Referência à quem e/ou o que foi o autor desta seção"
 * section.author ^definition = "Referência à quem e/ou o que foi o autor desta seção"
 * section.author only Reference(br-core-practitioner or br-core-practitionerrole or Device or br-core-patient or br-core-relatedperson or br-core-organization)
@@ -163,6 +163,6 @@ Description: "Um conjunto de informações relacionadas aos cuidados em sáude q
 * section.entry ^definition = "Uma referência ao recurso a partir do qual a narrativa da seção é derivada"
 * section.emptyReason ^short = "Explicação porquê a seção está vazia"
 * section.emptyReason ^definition = "Explicação porquê a seção está vazia"
-* section.orderedBy from http://hl7.org/fhir/ValueSet/list-empty-reason (preferred)
+* section.emptyReason from http://hl7.org/fhir/ValueSet/list-empty-reason (preferred)
 * section.section ^short = "Uma subseção aninhada dentro desta seção"
 * section.section ^definition = "Uma subseção aninhada dentro desta seção"

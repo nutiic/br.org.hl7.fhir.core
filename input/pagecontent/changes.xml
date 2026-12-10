@@ -1,12 +1,82 @@
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://hl7.org/fhir ../../input-cache/schemas/R5/fhir-single.xsd">
-	<p>
-    This provides a list of changes to the MyIG specification since its initial release
-  </p>
-  <a name="0.1.0"> </a>
-	<p>
-		<b>2099-01-01 v0.1.0 - My IG R1 (STU ballot 1) Ballot Candidate</b> based on FHIR R4
-  </p>
+  <p>Mudanças do BR-Core por versão.</p>
+
+  <a name="1.7.4"> </a>
+  <h3>1.7.4 (2026-11-24)</h3>
   <ul>
-    <li>Initial version</li>
+    <li>br-core-practitioner: nova fatia <code>identifier[rms]</code> 0..1 para o Registro Único do Ministério da Saúde (RMS) do médico intercambista do Projeto Mais Médicos (Lei nº 12.871/2013, art. 16; Portaria GM/MS nº 2.477/2013). System <code>https://saude.gov.br/fhir/sid/rms</code>, tipo <code>v2-0203#MD</code> (INSPIRA-290). Novo NamingSystem <code>rms</code>. O exemplo de profissional passa a ter um RMS.</li>
   </ul>
+  <p>Só acréscimo opcional: instâncias válidas na 1.7.3 continuam válidas.</p>
+
+  <a name="1.7.3"> </a>
+  <h3>1.7.3 (2026-11-23)</h3>
+  <ul>
+    <li>br-core-encounter: subject de 1..1 para 0..1, como no FHIR R4. O atendimento pode não ter paciente identificado, como na teleconsultoria entre profissionais (INSPIRA-305). Novo exemplo de teleconsultoria sem paciente.</li>
+  </ul>
+  <p>Só afrouxamento: instâncias válidas na 1.7.2 continuam válidas.</p>
+
+  <a name="1.7.2"> </a>
+  <h3>1.7.2 (2026-10-22)</h3>
+  <ul>
+    <li>br-core-patient: texto reescrito (sobre o perfil, cenários de uso, mustSupport, paciente sem identificação, identificadores), fluxo de identificação do paciente no documento clínico e tabela do Modelo de Informação do CadSUS.</li>
+    <li>Página inicial: diagramas das camadas (FHIR R4, BR-Core e guias de caso de uso) e da estrutura de um documento clínico.</li>
+    <li>Dados ausentes: exceção da extensão opcional com binding required (raça/cor omitida quando não declarada).</li>
+    <li>Páginas com um único título de nível superior (acessibilidade).</li>
+    <li>Exemplos: o documento clínico usa o mesmo paciente na Composition e nas entradas; identidade de gênero retirada dos pacientes de exemplo.</li>
+  </ul>
+  <p>Sem mudança de perfis: instâncias válidas na 1.7.1 continuam válidas.</p>
+
+  <a name="1.7.1"> </a>
+  <h3>1.7.1 (2026-10-21)</h3>
+  <p>Mesmo conteúdo da 1.7.0, publicada como milestone para que a 1.7 passe a ser a versão corrente.</p>
+
+  <a name="1.7.0"> </a>
+  <h3>1.7.0 (2026-10-21)</h3>
+  <h4>br-core-organization</h4>
+  <ul>
+    <li>Nova extensão br-core-organization-memberof (memberOf, 0..*), referência a br-core-organization: vínculos do estabelecimento com outras organizações, como os polos-base da saúde indígena. Alguns estabelecimentos (CNES) estão vinculados a mais de um polo-base, o que partOf (0..1, mantenedora) não comporta.</li>
+    <li>Novos exemplos: dois polos-base (Humaitá/AM) e um estabelecimento vinculado aos dois.</li>
+  </ul>
+  <h4>Compatibilidade</h4>
+  <p>Só acréscimos: instâncias válidas na 1.6.1 continuam válidas.</p>
+
+  <a name="1.6.1"> </a>
+  <h3>1.6.1 (2026-10-15)</h3>
+  <p>Mesmo conteúdo da 1.6.0, publicada como milestone para que a 1.6 passe a ser a versão corrente.</p>
+
+  <a name="1.6.0"> </a>
+  <h3>1.6.0 (2026-10-13)</h3>
+
+  <h4>Escopo</h4>
+  <ul>
+    <li>Nova seção Escopo na página inicial: o BR-Core é orientado a recursos; documentos clínicos normatizados ficam em guias de caso de uso; br-core-composition e br-core-bundle-documento são genéricos; critério de inclusão de perfil.</li>
+    <li>Definição de mustSupport no BR-Core. O BR-Core não usa a extensão obligation.</li>
+    <li>Regra de dados ausentes: data-absent-reason no lugar de códigos de "sem informação" das terminologias nacionais.</li>
+    <li>br-core-sumarioalta e br-core-registroatendimentoclinico continuam no BR-Core (restaurados na 1.5.1) até a publicação dos guias de caso de uso do Sumário de Alta e do RAC.</li>
+  </ul>
+
+  <h4>br-core-patient</h4>
+  <p>Fundamento: Portaria GM/MS nº 12.263, de 1º de outubro de 2026 (DOU de 5/10/2026, Seção 1, Edição Extra A, p. 6), que altera a Portaria de Consolidação GM/MS nº 1/2017.</p>
+  <ul>
+    <li>identifier:cpf de 1..1 para 0..1, mustSupport.</li>
+    <li>Invariante br-core-pat-2: sem CPF, CNS obrigatório (Art. 257, § 2º).</li>
+    <li>Invariante br-core-pat-3: CNS com use official ou temp, para o CNS provisório (Art. 257, § 1º; Art. 259, II).</li>
+    <li>extension:raca de 1..1 para 0..1, mustSupport: dado autodeclarado, omitido quando a pessoa não declara (a extensão do BR-IPS tem binding required e não aceita data-absent-reason).</li>
+    <li>Novo exemplo de paciente recém-nascido só com CNS provisório (use = temp) e raça/cor não declarada.</li>
+  </ul>
+
+  <h4>Observation</h4>
+  <ul>
+    <li>Novo br-core-observationsubstanceuse: substância e frequência de uso nos últimos 3 meses, uma observação por substância.</li>
+    <li>br-core-observationtobaccouse: o valor é a situação tabágica (LOINC 72166-2), com o ValueSet do IPS como preferred; retirado o binding de frequência.</li>
+    <li>br-core-registroatendimentoclinico: a seção História Social aceita também o br-core-observationsubstanceuse.</li>
+  </ul>
+
+  <h4>Modelo lógico</h4>
+  <ul>
+    <li>Novo br-core-cadsus-ml: Modelo de Informação do CadSUS (Anexo XLII da PC nº 1/2017), com mapeamento para os perfis do BR-Core e lacunas marcadas.</li>
+  </ul>
+
+  <h4>Compatibilidade</h4>
+  <p>Instâncias válidas na versão anterior continuam válidas, exceto as que enviem frequência de uso no br-core-observationtobaccouse.</p>
 </div>

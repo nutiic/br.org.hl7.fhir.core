@@ -15,8 +15,8 @@ title: "Guia de implementação do Core do Brasil: Release 1 - BR Realm | STU1"
 description: Guia de Implementação Core de Interoperabilidade em Saúde Digital do Brasil.
 status: active
 license: CC0-1.0
-date: 2023-05-08
-version: 1.1.6
+date: 2026-11-24
+version: 1.7.4
 
 # Although fhirVersions is 0..* in the ImplementationGuide resource
 # it can be a single item OR and array here (but so far SUSHI only
@@ -59,7 +59,7 @@ jurisdiction: urn:iso:std:iso:3166#BR "Brazil"
 # use cases, the value can be an object with keys for `uri` and `version`.
 dependencies:
   br.gov.saude.terminologia.fhir: 1.1.5
-  br.gov.saude.ips.fhir: 1.0.0
+  br.gov.saude.ips.fhir: 1.2.0
 
 # The global property corresponds to the IG.global property, but it
 # uses the type as the YAML key and the profile as its value. Since
@@ -113,6 +113,10 @@ resources:
     name: Exemplo de plano de cuidado.
     description: Exemplo de plano de cuidado.
     exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-careplan
+  Bundle/8f3c2a1e-5b7d-4e2a-9c61-2d4f7a0b9e15:
+    name: Exemplo de documento clínico (Bundle document).
+    description: Documento clínico com a Composition de exemplo e os recursos que ela referencia.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-bundle-documento
   Composition/5c0878bd-a787-489d-82aa-82f4fb55909e:
     name: Exemplo de composition.
     description: Exemplo de composition.
@@ -125,6 +129,10 @@ resources:
      name: Exemplo de reporte de diagnóstico.
      description: Exemplo de reporte de diagnóstico.
      exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-diagnosticreport
+  Encounter/3b7e2c90-5d41-4a86-9f1e-7c0a2d8e6b14:
+    name: Exemplo de teleconsultoria sem paciente.
+    description: Teleconsultoria entre profissionais de saúde, sem paciente identificado (subject ausente).
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-encounter
   Encounter/c6d553d8-cce0-404b-9d1f-eeffbf7fc6df:
      name: Exemplo de consulta fictícia.
      description: Exemplo de consultae fictícia.
@@ -204,6 +212,18 @@ resources:
      name: Exemplo de uso de álcool.
      description: Exemplo de uso de álcool fictícia.
      exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-observationalcoholuse
+  Organization/a3f0c2d1-6b7e-4c59-8e21-0d4b9f7a1c62:
+    name: Exemplo de polo-base 1720.
+    description: Polo-base da Saúde Indígena (código 1720, Humaitá/AM), usado como alvo de memberOf.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-organization
+  Organization/c81d5e47-9a3b-4f02-b6c8-2e7f1a9d0b34:
+    name: Exemplo de polo-base 1854.
+    description: Polo-base da Saúde Indígena (código 1854, Humaitá/AM), usado como alvo de memberOf.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-organization
+  Organization/5e1a7c93-2d84-4b6f-9a07-c3f81e6d2b45:
+    name: Exemplo de estabelecimento vinculado a dois polos-base.
+    description: Estabelecimento (CNES fictício) vinculado aos polos-base 1720 e 1854 pela extensão memberOf.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-organization
   Organization/2b9c99c6-f9c9-42f0-a107-ed5f0d806995:
      name: Exemplo de organização.
      description: Exemplo de organização de saúde fictícia.
@@ -222,6 +242,10 @@ resources:
     description: Exemplo de paciente fictício.
     exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-patient
 #female
+  Patient/7d2e9b41-3c58-4f0a-9e16-5b8a2c7f4d03:
+    name: Exemplo de paciente recém-nascido só com CNS provisório.
+    description: Recém-nascido sem CPF, identificado por CNS provisório (use = temp), com raça/cor não declarada (extensão omitida).
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-patient
   Patient/c3a40500-5fe8-47f1-b21a-dce205e6c617:
     name: Exemplo de paciente.
     description: Exemplo de paciente fictício.
@@ -247,10 +271,10 @@ resources:
     name: Exemplo de uma pessoa relacionada ao paciente.
     description: Exemplo de uma pessoa relacionada ao paciente.
     exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-relatedperson
-  #RegistroAtendimentoClinico/7681618d-399d-4291-b321-32ce6d645088:
-   # name: Exemplo de registro de atendimento clínico ao paciente.
-    #description: Exemplo de registro de atendimento clínico ao paciente.
-    #exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-registroatendimentoclinico
+  Composition/7681618d-399d-4291-b321-32ce6d645088:
+    name: Exemplo de registro de atendimento clínico ao paciente.
+    description: Exemplo de registro de atendimento clínico ao paciente.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-registroatendimentoclinico
 #  ServiceRequest/f48ffa19-7af8-4377-aab8-2c98ca1ce07b:
 #    name: Exemplo de uma requisição de serviço.
 #    description: Exemplo de uma requisição de serviço.
@@ -259,10 +283,10 @@ resources:
 #     name: Exemplo de amostra.
 #     description: Exemplo de amostra de um paciente fictício.
 #     exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-specimen
-#   SumarioAlta/4e14ddc8-13de-4c7f-8913-bfa81633b81b:
-#     name: Exemplo de sumário alta.
-#     description: Exemplo de sumário alta de um paciente fictício.
-#     exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-sumarioalta
+  Composition/4e14ddc8-13de-4c7f-8913-bfa81633b81b:
+    name: Exemplo de sumário alta.
+    description: Exemplo de sumário alta de um paciente fictício.
+    exampleCanonical: https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-sumarioalta
 #  VitalSigns/07ce5462-f77b-4ad6-af8c-2f67a6500b97:
 #    name: Exemplo de sinal vital.
 #    description: Exemplo de sinal vital de um paciente fictício.

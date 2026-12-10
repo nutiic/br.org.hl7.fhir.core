@@ -125,7 +125,7 @@ As seções do modelo de informação da [PORTARIA Nº 701](https://bvsms.saude.
     </tr>
     <tr>
       <td>Composition.section[capacidadeFuncional].code</td>
-      <td>Fixo em “54522-8”</td>
+      <td>Fixo em “47420-5”</td>
     </tr>
     <tr>
       <td>Composition.section[capacidadeFuncional].code.coding.display</td>

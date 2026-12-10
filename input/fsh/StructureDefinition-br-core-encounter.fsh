@@ -68,7 +68,8 @@ Description: "Uma interação entre um paciente e o(s) prestador(es) de  serviç
 * subject ^short = "Referência ao paciente ou grupo deste atendimento"
 * subject ^definition = "Referência ao paciente ou grupo deste atendimento"
 * subject only Reference(br-core-patient or Group)
-* subject 1..1
+* subject 0..1
+* subject ^comment = "Opcional, como no FHIR R4. Informe o paciente sempre que houver um. Pode ficar ausente quando o atendimento não tem paciente identificado, como na teleconsultoria entre profissionais de saúde (INSPIRA-305)."
 * episodeOfCare ^short = "Referência ao episódio de cuidado relacionado a este atendimento"
 * episodeOfCare ^definition = "Referência ao episódio de cuidado relacionado a este atendimento"
 * basedOn ^short = "Referência ao ServiceRequest que iniciou este atendimento"
@@ -123,7 +124,7 @@ Description: "Uma interação entre um paciente e o(s) prestador(es) de  serviç
 * diagnosis.condition only Reference(br-core-condition or br-core-procedure)
 * diagnosis.use ^short = "Papel deste diagnóstico no atendimento (por exemplo, internação, faturamento, alta…)"
 * diagnosis.use ^definition = "Papel deste diagnóstico no atendimento (por exemplo, internação, faturamento, alta…)"
-* diagnosis.use 1..1
+* diagnosis.use 0..1
 * diagnosis.use from http://hl7.org/fhir/ValueSet/diagnosis-role (preferred)
 * diagnosis.rank ^short = "Classificação do diagnóstico"
 * diagnosis.rank ^definition = "Classificação do diagnóstico"
@@ -160,7 +161,8 @@ Description: "Uma interação entre um paciente e o(s) prestador(es) de  serviç
 * hospitalization.dischargeDisposition ^short = "Categoria ou tipo de local após a alta"
 * hospitalization.dischargeDisposition ^definition = "Categoria ou tipo de local após a alta"
 * hospitalization.dischargeDisposition from https://terminologia.saude.gov.br/fhir/ValueSet/BRMotivoDesfecho (example)
-* hospitalization.dischargeDisposition 1..1
+* hospitalization.dischargeDisposition 0..1
+* obeys br-core-enc-1
 * location ^short = "Lista de locais onde o paciente esteve"
 * location ^definition = "Lista de locais onde o paciente esteve"
 * location.id ^short = "Identificador único para referência cruzada"
@@ -187,3 +189,8 @@ Description: "Uma interação entre um paciente e o(s) prestador(es) de  serviç
 * partOf ^short = "Outro atendimento do qual este atendimento faz parte"
 * partOf ^definition = "Outro atendimento do qual este atendimento faz parte"
 * partOf only Reference(br-core-encounter)
+
+Invariant: br-core-enc-1
+Description: "Internação finalizada tem o motivo do desfecho (hospitalization.dischargeDisposition)."
+Severity: #error
+Expression: "(status = 'finished' and hospitalization.exists()) implies hospitalization.dischargeDisposition.exists()"

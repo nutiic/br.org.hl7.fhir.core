@@ -1,7 +1,7 @@
 Profile: BRCoreSpecimen
 Parent: http://hl7.org/fhir/StructureDefinition/Specimen
 Id: br-core-specimen
-Description: "Este perfil restringe o recurso Specimen para representar as características de amostras biológicas no contexto de resultados laboratoriais integrados a um Sumário do Paciente. O recurso Specimen descreve uma amostra utilizada para análise laboratorial"
+Description: "Este perfil restringe o recurso Specimen para representar as características de amostras biológicas usadas em exames laboratoriais. O recurso Specimen descreve uma amostra utilizada para análise laboratorial"
 
 * id ^short = "Identificador lógico deste artefato"
 * id ^definition = "Identificador lógico deste artefato"
@@ -69,10 +69,10 @@ Description: "Este perfil restringe o recurso Specimen para representar as carac
 * collection.duration ^definition = "Duracao da coleta"
 * collection.quantity ^short = "Quantidade de amostra coletada"
 * collection.quantity ^definition = "Quantidade de amostra coletada"
-* collection.quantity 1..1
+* collection.quantity 0..1
 * collection.method ^short = "Método de coleta da amostra"
 * collection.method ^definition = "Método de coleta da amostra"
-* collection.method 1..1
+* collection.method 0..1
 * collection.method from http://hl7.org/fhir/ValueSet/specimen-collection-method (example)
 * collection.bodySite ^short = "Local anatômico de coleta da amostra"
 * collection.bodySite ^definition = "Local anatômico de coleta da amostra"

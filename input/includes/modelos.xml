@@ -19,15 +19,6 @@ A seguir estão os perfis que foram definidos para cada seção. (R) denota uma 
             </tr>
             <tr>
                 <td>
-                    <a href="StructureDefinition-br-core-address.html"
-                        title="StructureDefinition/br-core-address.fsh">br-core-address</a>
-                </td>
-                <td>
-                    <p>Este perfil define o tipo de dado Address para uso no contexto brasileiro, incluindo extensões para aldeia, DSEI e polo base.</p>
-                </td>
-            </tr>
-            <tr>
-                <td>
                     <a href="StructureDefinition-br-core-appointment.html"
                         title="StructureDefinition/br-core-appointment.fsh">br-core-appointment</a>
                 </td>
@@ -286,6 +277,15 @@ A seguir estão os perfis que foram definidos para cada seção. (R) denota uma 
                         title="StructureDefinition/br-core-relatedperson.fsh">br-core-relatedperson </a>
                 </td>
                 <td> Este perfil contém as informações sobre uma pessoa envolvida no cuidado de um paciente, mas que não é alvo de cuidados de saúde nem tem responsabilidade formal no processo de cuidado.  </p>
+            </tr>
+            <tr>
+                <td>
+                    <a href="StructureDefinition-br-core-riskassessment.html"
+                        title="StructureDefinition/br-core-riskassessment.fsh">br-core-riskassessment </a>
+                </td>
+                <td>
+                    <p>Este perfil restringe o recurso FHIR R4 RiskAssessment e registra a avaliação do risco de um desfecho para um paciente ou grupo, com a probabilidade prevista e o método usado.</p>
+                </td>
             </tr>
             <tr>
                 <td>

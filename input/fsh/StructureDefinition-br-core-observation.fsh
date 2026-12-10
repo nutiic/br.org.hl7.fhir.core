@@ -1,7 +1,7 @@
 Profile: BRCoreObservation
 Parent: http://hl7.org/fhir/StructureDefinition/Observation
 Id: br-core-observation
-Description: "O recurso [br-core-Observation](StructureDefinition-br-core-observation.html) herda do recurso FHIR R4 [observation](https://hl7.org/fhir/R4B/observation.html) e registra medidas e resumo simples feitas sobre um paciente, dispositivo ou outro assunto"
+Description: "O recurso [br-core-Observation](StructureDefinition-br-core-observation.html) herda do recurso FHIR R4 [observation](https://hl7.org/fhir/R4/observation.html) e registra medidas e resumo simples feitas sobre um paciente, dispositivo ou outro assunto"
 
 * id ^short = "Identificador lógico deste artefato"
 * id ^definition = "Identificador lógico deste artefato"
@@ -88,7 +88,6 @@ Description: "O recurso [br-core-Observation](StructureDefinition-br-core-observ
 * referenceRange.extension ^definition = "Extensões adicionais que não fazem parte do modelo de dados básico" 
 * referenceRange.modifierExtension ^short = "Extensões adicionais que não podem ser ignoradas, mesmo que não reconhecidas"
 * referenceRange.modifierExtension ^definition = "Extensões adicionais que não podem ser ignoradas, mesmo que não reconhecidas"
-* referenceRange.modifierExtension 1..1
 * referenceRange.low ^short = "Limite inferior do intervalo"
 * referenceRange.low ^definition = "Limite inferior do intervalo de valores de referência"
 * referenceRange.high ^short = "Limite superior do intervalo"
@@ -101,7 +100,7 @@ Description: "O recurso [br-core-Observation](StructureDefinition-br-core-observ
 * referenceRange.age ^definition = "Faixa etária aplicável, se relevante"
 * referenceRange.text ^short = "Intervalo de referência em formato textual"
 * referenceRange.text ^definition = "Intervalo de referência em formato textual"
-* referenceRange.text 1..1
+* referenceRange.text 0..1
 * hasMember ^short = "Referência à Observação/Resposta de questionário associada a esta observação"
 * hasMember ^definition = "Referência à Observação/Resposta de questionário associada a esta observação"
 * hasMember only Reference(br-core-observation or QuestionnaireResponse or MolecularSequence)
