@@ -1,0 +1,17 @@
+Extension: BRQuantidade
+Id: br-quantidade
+Title: "Quantidade"
+Description: "Quantidade realizada do procedimento."
+
+* ^version = "1.0"
+* ^date = "2020-09-17T18:44:13+00:00"
+* ^publisher = "Secretaria de Estado de Saúde de Mato Grosso"
+* ^jurisdiction = urn:iso:std:iso:3166#BR
+* url 1..1
+* url = "https://br-core.saude.mt.gov.br/fhir/StructureDefinition/br-core-quantidade" (exactly)
+* ^context.type = #element
+* ^context.expression = "Procedure"
+* value[x] 1..1
+* value[x] only decimal or integer or positiveInt or unsignedInt
+* value[x] ^short = "Quantidade."
+* value[x] ^definition = "Quantidade realizada do procedimento."
