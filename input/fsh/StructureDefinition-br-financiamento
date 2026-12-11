@@ -1,0 +1,18 @@
+Extension: BRFinanciamento
+Id: br-financiamento
+Title: "Financiamento"
+Description: "Agente, instituição ou entidade responsável por custear as ações e serviços de saúde."
+
+* ^version = "1.0"
+* ^date = "2020-04-07T17:02:17+00:00"
+* ^publisher = "Secretaria de Estado de Saúde de Mato Grosso"
+* ^jurisdiction = urn:iso:std:iso:3166#BR
+* url 1..1
+* url = "https://br-core.saude.mt.gov.br/fhir/StructureDefinition/br-core-financiamento" (exactly)
+* ^context.type = #element
+* ^context.expression = "Encounter.diagnosis.condition"
+* value[x] 1..1
+* value[x] only CodeableConcept
+* value[x] from https://terminologia.saude.gov.br/fhir/CodeSystem/BRFinanciamento (required)
+* value[x] ^short = "Responsável pelos custos"
+* value[x] ^definition = "Código do responsável pelos custos."
